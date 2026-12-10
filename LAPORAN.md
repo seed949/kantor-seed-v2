@@ -1,8 +1,40 @@
 # Laporan — Kantor Seed v2
 
-**Tanggal:** 11 Desember 2026, ~05:15 WIB
-**Status:** SELESAI (lokal, belum di-deploy — deploy butuh persetujuan Seed)
-**Lokasi:** `~/workspace/kantor-seed-v2/`
+**Tanggal:** 11 Desember 2026, ~05:15 WIB (dibangun) · ~05:35 WIB (chibi + deploy)
+**Status:** SELESAI & LIVE — https://seed949.github.io/kantor-seed-v2/
+**Repo:** https://github.com/seed949/kantor-seed-v2 (baru; v1 tidak disentuh)
+**Lokasi lokal:** `~/workspace/kantor-seed-v2/`
+
+## Update 11 Des 2026 ~05:35 WIB — karakter chibi + deploy GitHub Pages
+
+**Permintaan Seed:** "Kalo di github buat lebih variatif, tambahkan karakter chibi."
+- **Chibi:** avatar lama (kerucut + bola) diganti 9 karakter chibi dari primitif
+  Three.js (kepala besar, rambut, badan kecil, lengan/kaki mungil, mata,
+  pipi merona, satu aksesori khas per agen). Variasi di `data.js`
+  (`chibi: {kulit, rambut, baju, aksesori}`), satu builder generik di
+  `office3d.js` — desain diputuskan design-it-twice (lihat DESAIN.md).
+  Warna baju ke-9 agen semua beda dan BUKAN hijau/oranye/abu (warna cincin
+  status). Detail per agen: Dorry = dasi merah; Riset & Naskah = kacamata;
+  Produksi Video = topi kuning; Posting & Jadwal = syal kuning;
+  Riset Tren & Peluang = jepit rambut; Analitik & Statistik = pita;
+  Keuangan & Afiliasi = dasi kupu-kupu; Support & Komentar = bando;
+  Arsip & Knowledge Base = beanie.
+- **Perbaikan yang ketemu saat verifikasi visual:** (1) meja putih polos
+  menyatu dengan lantai sehingga "hilang" — diganti warna kayu muda
+  `#d9b48a`; (2) tinggi kanvas CSS 340px tidak cocok dengan renderer 380px
+  (gambar gepeng ~11%) — CSS disamakan ke 380px.
+- **Deploy:** repo baru `seed949/kantor-seed-v2` (public), 9 file di-upload
+  via GitHub REST API, Pages diaktifkan (branch `main`, path `/`),
+  live https://seed949.github.io/kantor-seed-v2/ — terverifikasi HTTP 200
+  + screenshot halaman live dilihat langsung (9 chibi di meja kayu, label
+  kebaca, klik meja Dorry menampilkan detail agen — diuji via CDP).
+- **Tes:** `python3 tests/test.py` hijau (termasuk cek chibi baru: tiap agen
+  punya kulit/rambut/baju hex + aksesori dikenal, baju bukan warna cincin,
+  9 aksesori & 9 warna baju semua beda) + `render-smoke.js` hijau.
+- **Kalender:** penambahan tugas ini ke Space Jadwal Harian Dorry BELUM
+  dilakukan — file kalender (`ts-spaces/jadwal-harian-dorry/`) dilarang
+  diedit manual (AGENTS.md-nya); perubahan harus lewat builder artifact.
+  Diteruskan ke Dorry utama dengan deskripsi edit yang persis.
 
 ## Yang dibangun
 
