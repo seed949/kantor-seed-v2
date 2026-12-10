@@ -12,7 +12,7 @@
 window.KANTOR_V2 = {
   meta: {
     nama: "Kantor Seed v2",
-    diperbarui: "11 Desember 2026, 05:44 WIB",
+    diperbarui: "11 Desember 2026, 05:48 WIB",
     sumber: "konten-bank.json (10 Des 2026) + cek langsung 11 Des 2026 pagi (Klip 3 terverifikasi 05:36 WIB)",
     catatan: "Gratis. Tanpa server. Tanpa API key. Persetujuan Seed tetap lewat chat ke Dorry — bukan lewat tombol di halaman ini."
   },
