@@ -28,7 +28,7 @@ window.KANTOR_V2 = {
       deskripsi: "Koordinator seluruh kantor. Satu-satunya yang berbicara langsung dengan Seed: membagi tugas ke agen, memeriksa hasil sebelum diteruskan, dan mengajukan draf/keputusan ke Seed.",
       nyata: "Dorry sendiri — asisten utama Seed. Membagi tugas, memeriksa hasil, melapor ke Seed. Bukan akun terpisah, bukan skrip otomatis.",
       tugasSaatIni: [
-        { teks: "Klip 3 Ep 9 — BERHASIL 05:33 WIB, 2 dialog kependekkan, menunggu keputusan Seed", status: "menunggu" },
+        { teks: "Klip 3 Ep 9 — Seed pilih bagi 2 klip (3a + 3b); 3a siap generate", status: "berjalan" },
         { teks: "Klip 2 Ep 9 — Seed pilih coba lagi prompt sama; BERHASIL 05:14 WIB", status: "selesai" },
         { teks: "Kantor Seed v2 + chibi — LIVE 11 Des 05:43 WIB (seed949.github.io/kantor-seed-v2)", status: "selesai" }
       ],
@@ -54,7 +54,7 @@ window.KANTOR_V2 = {
       deskripsi: "Mengubah naskah jadi gambar/video: generate klip Flow, rakit episode & video TikTok, QA per frame (karakter, latar, dialog, audio). Tidak pernah mengunggah ke akun publik.",
       nyata: "Peran subagent Dorry — brief agen-produksi.md (Fase 3). Generate Klip 1 Ep 9 v6c, terverifikasi 10,03 detik; QA frame per frame dari file asli.",
       tugasSaatIni: [
-        { teks: "Ep 9 Klip 3 — BERHASIL 11 Des 05:33 WIB (10 kredit, 10,03 detik, visual cocok; 2 dialog kependekkan — menunggu keputusan Seed)", status: "menunggu" },
+        { teks: "Ep 9 Klip 3a — siap generate (10 kredit); 3b antre setelah 3a dicek", status: "berjalan" },
         { teks: "Ep 9 Klip 2 — BERHASIL 11 Des 05:14 WIB (10 kredit, 10,03 detik, 4 dialog terverifikasi)", status: "selesai" },
         { teks: "TikTok V7 @seed10270 — render hari ini (cron 09:38)", status: "berjalan" },
         { teks: "Adobe batch 9 Des — 18 file di-submit ke review", status: "selesai" }
@@ -143,7 +143,9 @@ window.KANTOR_V2 = {
   /* Task board. Status: draf | antre | berjalan | menunggu | selesai | gagal.
      "menunggu" = menunggu persetujuan/keputusan Seed (lihat Approval Center). */
   tasks: [
-    { id: "ep9-klip3", judul: "Ep 9 Klip 3 — selesai, menunggu keputusan Seed", agen: "produksi", channel: "YouTube — SeedTV ID", status: "menunggu", jadwal: "11 Des 2026", catatan: "Berhasil 11 Des 05:33 WIB, Omni Flash 360p, 10 kredit (saldo 40→30). Durasi 10,03 detik. Visual cocok semua (Fajar masuk, insert tarik kerah, Nadia + sendok). Audio: 2 dialog kependekkan — 'Semalam pulang bareng' & 'Udah, sarapan dulu' hilang. Seed pilih: setujui lanjut Klip 4, atau generate ulang (10 kredit lagi).", link: "https://www.youtube.com/playlist?list=PLETZ1NB67X6A" },
+    { id: "ep9-klip3", judul: "Ep 9 Klip 3 — dibagi jadi 3a + 3b (v1 tidak dipakai)", agen: "produksi", channel: "YouTube — SeedTV ID", status: "selesai", jadwal: "11 Des 2026", catatan: "V1 berhasil 11 Des 05:33 WIB (10 kredit, saldo 40→30) tapi 2 dialog kependekkan. Seed 05:46: bagi jadi 2 klip. File v1 disimpan (ep9-klip3-v1.mp4), tidak dipakai untuk episode.", link: "https://www.youtube.com/playlist?list=PLETZ1NB67X6A" },
+    { id: "ep9-klip3a", judul: "Ep 9 Klip 3a — Fajar masuk, Nadia bertanya", agen: "produksi", channel: "YouTube — SeedTV ID", status: "berjalan", jadwal: "11 Des 2026", catatan: "Prompt baru (2.340 karakter, 1 insert jari Nadia di cangkir). Mulai dari frame terakhir Klip 2. Generate 10 kredit — cek frame + transkrip dulu sebelum 3b.", link: "https://www.youtube.com/playlist?list=PLETZ1NB67X6A" },
+    { id: "ep9-klip3b", judul: "Ep 9 Klip 3b — Nadia menekan, Fajar menghindar", agen: "produksi", channel: "YouTube — SeedTV ID", status: "antre", jadwal: "11 Des 2026", catatan: "Prompt baru (1.850 karakter, insert tarik kerah). Mulai dari frame terakhir 3a. Generate 10 kredit setelah 3a disetujui.", link: "https://www.youtube.com/playlist?list=PLETZ1NB67X6A" },
     { id: "ep9-klip2", judul: "Ep 9 Klip 2 — selesai & terverifikasi", agen: "produksi", channel: "YouTube — SeedTV ID", status: "selesai", jadwal: "11 Des 2026", catatan: "Berhasil 11 Des 05:14 WIB, Omni Flash 360p, 10 kredit (saldo 50→40). Durasi 10,03 detik, 4 dialog lengkap terverifikasi dari file asli (frame + transkrip). Frame terakhir disimpan untuk Klip 3.", link: "https://www.youtube.com/playlist?list=PLETZ1NB67X6A" },
     { id: "ep9-klip1", judul: "Ep 9 Klip 1 v6c — selesai & terverifikasi", agen: "produksi", channel: "YouTube — SeedTV ID", status: "selesai", jadwal: "10 Des 2026", catatan: "Durasi 10,03 detik, dicek dari file asli (frame + audio). Seed: 'Ok' 10 Des 17:58 WIB.", link: "https://www.youtube.com/playlist?list=PLETZ1NB67X6A" },
     { id: "tiktok-v7", judul: "TikTok V7 'Gimana kalau' — @seed10270", agen: "produksi", channel: "TikTok — @seed10270", status: "berjalan", jadwal: "11 Des 2026, 09:38 WIB", catatan: "1 video/hari. Narasi Sulafat (TTSMP3). V5 1 view, V6 0 view saat dicek 10 Des.", link: "" },
@@ -167,7 +169,7 @@ window.KANTOR_V2 = {
      persetujuan asli hanya lewat chat Seed → Dorry. Kartu di sini hanya daftar
      yang menunggu, lengkap dengan risikonya. */
   approvals: [
-    { id: "ap-klip3", judul: "Ep 9 Klip 3 — setujui atau generate ulang?", agen: "produksi", status: "menunggu", diajukan: "11 Des 2026, 05:36 WIB", aksi: "Seed pilih: setujui (lanjut Klip 4 dari frame terakhir Klip 3) atau generate ulang Klip 3.", risiko: "Generate ulang = 10 kredit lagi (saldo 30). Hasil generate ulang bisa cacat di bagian lain.", catatan: "Visual cocok semua; 2 dialog kependekkan ('Semalam pulang bareng' & 'Udah, sarapan dulu' hilang). File terverifikasi: ep9-klip3-v1.mp4, 10,03 detik." },
+    { id: "ap-klip3", judul: "Ep 9 Klip 3 — dibagi 2 klip (3a + 3b)", agen: "produksi", status: "selesai", diajukan: "11 Des 2026, 05:36 WIB", aksi: "Seed 05:46 pilih bagi jadi 2 klip. Generate Klip 3a dulu (10 kredit), cek, baru 3b.", risiko: "Total 20 kredit untuk 2 klip (saldo 30 → 10).", catatan: "Prompt 3a (2.340 karakter) + 3b (1.850 karakter) sudah ditulis di ep9-prompts-v5.md; Adegan 1 jadi 4 klip, episode jadi 16 klip." },
     { id: "ap-klip2", judul: "Ep 9 Klip 2 — pilih metode generate", agen: "produksi", status: "selesai", diajukan: "11 Des 2026, 05:02 WIB", aksi: "Seed pilih coba lagi prompt sama — BERHASIL 05:14 WIB, 10 kredit.", risiko: "10 kredit per percobaan bila berhasil. Audio Flow sudah 2x gagal untuk klip seperti ini.", catatan: "Kredit otherxx.001: 40 (refresh harian 14:02 WIB)." },
     { id: "ap-fb-hari2", judul: "Foto AI Facebook Akun Receh — Day 2", agen: "posting", status: "menunggu", diajukan: "11 Des 2026", aksi: "Setujui foto + caption Day 2, kirim 11 Des 19:00–20:00 WIB.", risiko: "Tampil ke publik (audiens US-only). Tidak bisa dihapus lewat API bila salah.", catatan: "Day 1 live 10 Des 21:43 — visibilitas dari akun lain belum terverifikasi." },
     { id: "ap-threads-h1", judul: "Draf Threads skincare hari 1 — @masbud94", agen: "posting", status: "menunggu", diajukan: "11 Des 2026", aksi: "Setujui tiap draf sebelum dikirim: 08:00 post, 09:00 reply, 20:00 thread, 21:00 reply.", risiko: "Tulis publik berbahasa Inggris. Limit ~5–8 write/24 jam — kena 429 = berhenti hari itu.", catatan: "Tanpa harga di postingan. Disclosure Amazon di komentar link." },
