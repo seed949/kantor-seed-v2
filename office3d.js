@@ -245,6 +245,7 @@
     scene.add(papan);
 
     var bisaKlik = [];
+    var grupAgen = {};
     var raycaster = new THREE.Raycaster();
     var mouse = new THREE.Vector2();
 
@@ -298,7 +299,30 @@
       grup.add(label);
 
       scene.add(grup);
+      grupAgen[a.id] = grup;
     });
+
+    /* Ganti ruangan: warna lantai/latar/papan + sorot agen ruangan itu.
+       Murni tampilan — status agen tidak berubah karena pindah ruangan. */
+    window.gantiRuangan = function (id) {
+      var r = (d.ruangan || []).filter(function (x) { return x.id === id; })[0];
+      if (!r) return;
+      scene.background = new THREE.Color(r.latar);
+      lantai.material.color = new THREE.Color(r.lantai);
+      papan.material.color = new THREE.Color(r.papan);
+      d.agents.forEach(function (a) {
+        var grup = grupAgen[a.id];
+        if (!grup) return;
+        var sorot = id === "kantor" || id === "pantry" || a.ruangan === id;
+        grup.traverse(function (obj) {
+          if (obj.material) {
+            obj.material.transparent = !sorot;
+            obj.material.opacity = sorot ? 1 : 0.35;
+          }
+        });
+      });
+      gambar();
+    };
 
     function sesuaikanUkuran() {
       var lebar = wadah.clientWidth || 600;
