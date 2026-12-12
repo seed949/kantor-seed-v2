@@ -118,3 +118,27 @@ kekhususan itu ditaruh di `data.js` sebagai nilai `aksesori`, bukan di kode.
    (audiens & pembaca adalah "pelanggan" Seed).
 7. **Avatar 3D bergerak murni hiasan** — di v2, warna/status avatar = status kerja
    nyata dari data, bukan animasi pura-pura sibuk.
+
+## Panel live satu akun (13 Des 2026, referensi AgentVerse)
+
+**Permintaan Seed:** kantor 3D multi-agen dengan panel live ala postingan
+Trisna Suntara — tapi SATU akun, tanpa multi-account, tanpa VPN/proxy.
+
+### Desain A — Panel live + catatan lokal jujur (DIPILIH)
+- Monitor, Panel Live Agen (status/tugas/denyut dari data.js), ruangan
+  (Kantor/Rapat/Pantry/Arsip mengubah warna 3D + sorot agen), broadcast dan
+  status klaim tugas sebagai **catatan lokal** (localStorage, berlabel jelas
+  tidak terkirim ke Dorry). Persetujuan tetap lewat chat — tidak ada tombol
+  Setujui palsu. Ini membalik sebagian keputusan Desain B lama secara sadar:
+  state lokal boleh ada HANYA bila dilabeli catatan lokal dan tidak mengaku
+  sebagai kebenaran/persetujuan.
+- Kriteria: jujur, satu akun, HP-first, data.js tetap sumber kebenaran.
+
+### Desain B — Multi-account + VPN/proxy ala AgentVerse (DITOLAK)
+- Menjalankan banyak akun Muse sekaligus untuk mengakali batas akun:
+  rawan akun Seed kena masalah, butuh memegang banyak login. Ditolak Seed
+  dan Dorry. Tampilan panel live-nya saja yang ditiru, bukan caranya.
+
+**Red-flags scan:** tidak ada pass-through baru; renderMonitor/PanelLive/
+Broadcast/Log/Ruangan masing-masing satu pemilik di app.js; gantiRuangan
+satu pemilik di office3d.js; duplikasi ringkasan vs monitor dihapus.
