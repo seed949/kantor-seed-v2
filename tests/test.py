@@ -48,6 +48,8 @@ for dirpath, _dirs, files in os.walk(ROOT):
     if "tests" in dirpath:
         continue
     for fn in files:
+        if fn.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".ico")):
+            continue
         scan_files.append(os.path.join(dirpath, fn))
 for path in scan_files:
     txt = open(path, encoding="utf-8", errors="ignore").read()
