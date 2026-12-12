@@ -111,3 +111,15 @@ DESAIN.md dan di halaman perbandingan.
    Dorry yang sinkronkan dari konten-bank.json tiap run?
 3. **Klip 2 Ep 9** (menunggu di Approval Center) — keputusan terpisah, sudah
    diajukan ke Seed: coba lagi prompt sama vs generate senyap + dubbing.
+
+## Update 13 Des 2026 — Panel live satu akun
+
+Monitor, Panel Live Agen (9 agen, status/tugas/denyut), Broadcast catatan
+lokal + log aktivitas, Papan Tugas klaim→kerja→menunggu approval (lokal),
+Ruangan Kantor/Rapat/Pantry/Arsip (mengubah 3D), data diperbarui ke
+13 Des 2026 (mitos Blender, Azarine 13 Des 19:08, Amazon guide 14 Des,
+CapCut, Philips, Turing 14 Des 17:00). Email dihapus dari data publik.
+Tes: tests/test.py hijau + render-smoke hijau + interaksi CDP terbukti
+(broadcast, klaim, ganti ruangan) + screenshot visual dicek.
+Batasan jujur: broadcast/klaim hanya catatan lokal di browser, tidak
+terkirim ke Dorry; status agen adalah potret data 13 Des, bukan live feed.
