@@ -10,10 +10,13 @@
 <div class="wrap">
   <header>
     <h1>🏢 Kantor Seed v2</h1>
-    <p class="sub">Kantor virtual untuk kerjaan konten Seed — drama, Threads, TikTok, Pinterest, Adobe, Lynk.id. Gratis, tanpa server, tanpa API key.</p>
+    <p class="sub">Kantor virtual panel-live untuk kerjaan konten Seed — satu akun, tanpa multi-account, tanpa VPN/proxy. Gratis, tanpa server, tanpa API key.</p>
     <p class="meta-line">Pemimpin kantor: <b>Dorry</b> · 9 agen = peran Dorry + subagent yang sudah bekerja nyata, bukan AI live palsu.</p>
     <nav class="sticky" aria-label="Bagian kantor">
+      <a href="#monitor-judul">Monitor</a>
       <a href="#kantor">Kantor 3D</a>
+      <a href="#panel-judul">Panel Live</a>
+      <a href="#broadcast-judul">Broadcast</a>
       <a href="#agen">Agen</a>
       <a href="#tugas">Tugas</a>
       <a href="#persetujuan">Persetujuan</a>
@@ -25,13 +28,30 @@
   </header>
 
   <main id="app">
-    <h2>Ringkasan hari ini</h2>
-    <div id="ringkasan"><p style="color:var(--muted)">Memuat data kantor…</p></div>
+    <h2 id="monitor-judul">Monitor kantor — 13 Desember 2026</h2>
+    <div id="monitor"><p style="color:var(--muted)">Memuat monitor…</p></div>
+    <div id="ringkasan"></div>
 
     <h2 id="kantor">Kantor virtual 3D</h2>
     <p style="color:var(--muted); font-size:.93rem">Klik salah satu meja untuk melihat detail agen. Warna cincin = status kerja nyata: <span class="dot st-bekerja"></span> bekerja · <span class="dot st-menunggu"></span> menunggu Seed · <span class="dot st-antre"></span> antre.</p>
+    <div class="filter-bar" id="nav-ruangan" role="group" aria-label="Pilih ruangan">
+      <button type="button" data-ruangan="kantor" class="aktif">Kantor</button>
+      <button type="button" data-ruangan="rapat">Rapat</button>
+      <button type="button" data-ruangan="pantry">Pantry</button>
+      <button type="button" data-ruangan="arsip">Arsip</button>
+    </div>
+    <p id="ruangan-info" style="color:var(--muted); font-size:.93rem"></p>
     <div id="kantor3d-wadah"><canvas id="kantor3d" aria-label="Denah 3D Kantor Seed — 9 meja agen"></canvas></div>
     <div id="agen-detail" style="margin-top:10px"></div>
+
+    <h2 id="panel-judul">Panel Live Agen — satu akun, status apa adanya</h2>
+    <p style="color:var(--muted); font-size:.93rem">Status dan denyut terakhir dari data kantor 13 Des 2026 — bukan animasi pura-pura sibuk, bukan multi-account. Klik agen untuk detail.</p>
+    <div id="panel-live"></div>
+
+    <h2 id="broadcast-judul">Broadcast — catatan lokal untuk tim</h2>
+    <div id="broadcast"></div>
+    <h3 style="margin-top:16px">Log aktivitas (lokal)</h3>
+    <div id="log-aktivitas"></div>
 
     <h2 id="agen">9 Agen — dan kerja nyata di balik tiap nama</h2>
     <p style="color:var(--muted); font-size:.93rem">Tiap agen di bawah ini adalah peran Dorry/subagent yang memang sudah berjalan (brief Fase 3, log run, bank konten). Bukan chatbot yang pura-pura bekerja.</p>
@@ -49,7 +69,7 @@
     <p style="color:var(--muted); font-size:.93rem">Aturan di bawah ini tidak bisa dinegosiasi agen mana pun. Melanggar = dikembalikan untuk diperbaiki.</p>
     <div id="daftar-kb"></div>
 
-    <h2 id="jadwal">Jadwal harian — 11 Desember 2026 (WIB)</h2>
+    <h2 id="jadwal">Jadwal terdekat — mulai 13 Desember 2026 (WIB)</h2>
     <div id="daftar-jadwal"></div>
 
     <h2 id="channel">Ringkasan channel — angka apa adanya</h2>
@@ -61,7 +81,7 @@
   </main>
 
   <footer>
-    Data dari <code>data.js</code> di folder ini (sumber: konten-bank.json Kantor v1 + cek langsung 11 Des 2026).<br>
+    Data dari <code>data.js</code> (keadaan 13 Des 2026). Broadcast & status klaim tugas = catatan lokal di browser ini saja, tidak terkirim ke Dorry.<br>
     Kantor v2 ini: <a href="https://seed949.github.io/kantor-seed-v2/">seed949.github.io/kantor-seed-v2/</a> · Repo: <a href="https://github.com/seed949/kantor-seed-v2">seed949/kantor-seed-v2</a>.<br>
     Kantor v1 (masih jalan): <a href="https://seed949.github.io/kantor-seed/">seed949.github.io/kantor-seed/</a> · Repo: <a href="https://github.com/seed949/kantor-seed">seed949/kantor-seed</a>.<br>
     Persetujuan Seed tetap lewat chat ke Dorry — bukan lewat tombol di halaman ini. Publish/balas Threads dan upload ke akun publik selalu butuh persetujuan fresh Seed.
