@@ -126,3 +126,13 @@ footer a{color:var(--accent)}
 @media (prefers-color-scheme: dark){
   .error{background:#3d1a18; color:#f5c6c2; border-color:#6b2b27}
 }
+
+.live-row{cursor:pointer}
+.live-row:hover{border-color:var(--accent)}
+.isian{width:100%; padding:10px 12px; margin:4px 0 10px; border:1px solid var(--border);
+  border-radius:10px; background:var(--surface); color:var(--text); font:inherit}
+button.aksi{padding:7px 12px; margin:8px 8px 0 0; border-radius:999px; font-size:.88rem;
+  font-weight:600; border:1px solid var(--accent); background:var(--accent-soft);
+  color:var(--accent); cursor:pointer}
+button.aksi:hover{background:var(--accent); color:#fff}
+label.kecil{font-size:.9rem; color:var(--muted); font-weight:600}
